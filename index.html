@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Guide - Hierarchical Notebook</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Action Toolbar -->
+    <header class="toolbar">
+        <button id="btn-toggle-menu" class="menu-toggle-btn" title="Toggle Navigation Panel">☰ Menu</button>
+        <button id="btn-new">🆕 New Notebook</button>
+        <button id="btn-open">📂 Open</button>
+        <button id="btn-save" disabled>💾 Save</button>
+        <!-- Hidden legacy file input fallback for non-HTTPS mobile traffic -->
+        <input type="file" id="fallback-file-picker" accept=".json" style="display: none;">
+        <div class="toolbar-separator"></div>
+        <button id="btn-add-sibling" disabled>➕ Sibling</button>
+        <button id="btn-add-child" disabled>👶 Child</button>
+        <button id="btn-rename" disabled>✏️ Rename</button>
+        <button id="btn-delete" disabled>❌ Delete</button>
+        <span id="file-name">No file loaded</span>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar Navigation Tree -->
+        <aside id="sidebar-panel" class="sidebar">
+            <div id="tree-container" class="tree"></div>
+        </aside>
+
+        <!-- Right Side Editor Panel -->
+        <main class="editor-container">
+            <!-- WYSIWYG Text Formatting Toolbar -->
+            <div class="format-toolbar">
+                <button id="btn-bold" title="Bold (Ctrl+B)"><b>B</b></button>
+                <button id="btn-italic" title="Italic (Ctrl+I)"><i>I</i></button>
+                <button id="btn-underline" title="Underline (Ctrl+U)"><u>U</u></button>
+                <div class="format-separator"></div>
+                <button id="btn-list-ul" title="Bullet List">• List</button>
+                <button id="btn-list-ol" title="Numbered List">1. List</button>
+            </div>
+            
+            <!-- Rich Text Editable Area -->
+            <div id="text-editor" contenteditable="false" class="rich-editor"></div>
+        </main>
+    </div>
+
+    <!-- Bottom Status Strip -->
+    <footer class="status-bar">
+        <span id="status-text">Ready. Load a guide file or create a new one to start editing.</span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
